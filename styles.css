@@ -57,7 +57,7 @@ ul {
   top: 0;
   inset-inline: 0;
   z-index: 100;
-  background: rgba(10, 10, 10, 0.85);
+  background: rgba(8, 13, 24, 0.85);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
@@ -128,7 +128,7 @@ ul {
   inset: 0;
   background-image:
     linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
   pointer-events: none;
