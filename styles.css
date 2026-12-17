@@ -449,6 +449,34 @@ ul {
   background: var(--border);
 }
 
+.certs-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.25rem 0 1.1rem;
+}
+
+.certs-head .certs-subtitle {
+  flex: 1;
+  margin: 0;
+}
+
+.certs-credly {
+  flex-shrink: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--primary);
+  border-radius: 9px;
+  transition: all 0.2s;
+}
+
+.certs-credly:hover {
+  color: var(--bg);
+  background: var(--primary);
+}
+
 .certs-featured {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -536,16 +564,6 @@ ul {
 
 .cert-actions .cert-link {
   margin-top: 0;
-}
-
-.cert-link-verify {
-  color: var(--brand-ink, #0a0a0a);
-  background: var(--brand);
-  border-color: var(--brand);
-}
-
-.cert-link-verify:hover {
-  filter: brightness(1.1);
 }
 
 .cert-pill {
