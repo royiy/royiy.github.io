@@ -412,27 +412,119 @@ ul {
 }
 
 /* ===== Certifications ===== */
-.certs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.15rem;
+.certs-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 2.25rem 0 1.1rem;
 }
 
-.cert-card {
-  background: var(--surface);
+.certs-subtitle span {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--primary);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.45rem;
-  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+}
+
+.certs-subtitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.certs-featured {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.cert-feature {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 60%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
 }
 
-.cert-card:hover {
-  border-color: var(--primary);
-  background: var(--surface-hover);
-  transform: translateY(-3px);
+.cert-feature::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--brand);
+}
+
+.cert-feature:hover {
+  border-color: color-mix(in srgb, var(--brand) 60%, var(--border));
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.cert-feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.cert-logo,
+.course-logo {
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  border-radius: 12px;
+}
+
+.cert-logo {
+  width: 52px;
+  height: 52px;
+  font-size: 0.95rem;
+}
+
+.cert-pill {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cert-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill-active {
+  color: var(--green);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.pill-expired {
+  color: var(--text-muted);
+  background: rgba(163, 163, 163, 0.08);
+  border: 1px solid var(--border);
 }
 
 .cert-provider {
@@ -440,37 +532,144 @@ ul {
   font-size: 0.7rem;
   color: var(--text-muted);
   text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cert-feature h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0.3rem 0 0.2rem;
+}
+
+.cert-code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--brand);
+}
+
+.cert-dates {
+  display: flex;
+  gap: 1.75rem;
+  margin: 1.2rem 0 1.3rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+}
+
+.cert-dates dt {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.cert-card h3 {
-  font-size: 1.02rem;
+.cert-dates dd {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.cert-link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.cert-link:hover {
+  color: #0a0a0a;
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0.9rem;
+}
+
+.course-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.course-card:hover {
+  background: var(--surface-hover);
+  border-color: color-mix(in srgb, var(--brand) 50%, var(--border));
+  border-left-color: var(--brand);
+  transform: translateX(3px);
+}
+
+.course-logo {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 0.78rem;
+  border-radius: 10px;
+}
+
+.course-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.course-body h4 {
+  font-size: 0.97rem;
   font-weight: 600;
   line-height: 1.35;
+  margin: 0.1rem 0 0.2rem;
 }
 
-.cert-status {
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-top: 0.25rem;
+.course-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
-.status-active {
-  color: var(--green);
-}
-
-.status-progress {
+.course-date {
+  font-family: var(--mono);
   color: var(--primary);
 }
 
-.status-past {
-  color: var(--purple);
+.course-link {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: all 0.2s;
 }
 
-.cert-note {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: auto;
+.course-link:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+/* Linux skill card */
+.skill-card-linux {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: linear-gradient(160deg, rgba(245, 158, 11, 0.07), transparent 55%), var(--surface);
+}
+
+.skill-icon-mono {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--primary);
 }
 
 /* ===== Projects ===== */
@@ -514,6 +713,26 @@ ul {
   font-size: 0.93rem;
   flex-grow: 1;
   margin-bottom: 1.2rem;
+}
+
+.project-desc strong {
+  color: var(--text);
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: -0.4rem 0 1.2rem;
+}
+
+.project-stack li {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
 }
 
 .project-links {
@@ -657,6 +876,10 @@ ul {
 
   .hero h1 {
     font-size: 2rem;
+  }
+
+  .courses-grid {
+    grid-template-columns: 1fr;
   }
 
   .timeline-header {
